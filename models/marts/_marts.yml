@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_posto
+    description: 'Dados do posto'
+    columns:
+      - name: cnpj
+        description: 'Cadastro de pessoa jurídica'
+        data_tests:
+          - not_null
+          - unique
+      - name: revenda
+        description: 'Nome do posto'
+        data_tests:
+          - not_null
+          
+      
