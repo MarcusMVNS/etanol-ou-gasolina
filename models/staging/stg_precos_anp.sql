@@ -3,6 +3,7 @@ SELECT
     TRIM(revenda) as revenda,
     TRIM(bandeira) as bandeira,
     TRIM(municipio) as municipio,
+    trim(estado_sigla) as uf,
     TRIM(produto) as produto,
     TO_DATE(data_da_coleta, 'dd/MM/yyyy') as data_coleta,
     CAST(REPLACE(valor_de_venda, ',','.') as decimal(10,2)) as preco_venda,

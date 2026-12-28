@@ -19,7 +19,7 @@ clean-targets:         # directories to be removed by `dbt clean`
 
 
 models:
-  etanol_ou_gasolina:
+  etanol_gasolina:
     staging:
       +schema: silver
       +materialized: view
