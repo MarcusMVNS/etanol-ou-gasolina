@@ -1,0 +1,10 @@
+SELECT
+    TRIM(cnpj_da_revenda) as cnpj,
+    TRIM(revenda) as revenda,
+    TRIM(bandeira) as bandeira,
+    TRIM(municipio) as municipio,
+    TRIM(produto) as produto,
+    TO_DATE(data_da_coleta, 'dd/MM/yyyy') as data_coleta,
+    CAST(REPLACE(valor_de_venda, ',','.') as decimal(10,2)) as preco_venda,
+    arquivo_origem
+FROM {{ source('bronze', 'raw_precos_anp') }}
