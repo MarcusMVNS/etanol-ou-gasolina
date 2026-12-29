@@ -1,5 +1,5 @@
 SELECT
-    md5(concat_ws('|', TRIM(cnpj_da_revenda), TRIM(produto), data_da_coleta)) as preco_id,
+    md5(concat_ws('|',  regexp_replace(cnpj_da_revenda, '[^0-9]', ''), TRIM(produto), data_da_coleta)) as preco_id,
     regexp_replace(cnpj_da_revenda, '[^0-9]', '') as cnpj,
     TRIM(revenda) as revenda,
     TRIM(bandeira) as bandeira,
