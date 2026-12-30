@@ -19,14 +19,14 @@ models:
         data_tests:
           - unique
           - not_null
-  - name: dim_preco
-    description: 'Realizar e documentar os testes genéricos nas colunas cnpj, preco_id e data_coleta da tabela dim_preco'
+  - name: fct_preco
+    description: 'Realizar e documentar os testes genéricos nas colunas cnpj, preco_id e data_coleta da tabela dim_preco, eses dados puxam todos os preços dos respectivos produtos e seus postos por data de stg_precos_anp'
     columns:
-      - name: cnpj
+      - name: preco_id
         data_tests:
           - unique
           - not_null
-      - name: preco_id
+      - name: cnpj
         data_tests:
           - relationships:
               arguments:
@@ -38,6 +38,7 @@ models:
             arguments:
               to: ref('dim_data')
               field: data
+      
 
           
         
