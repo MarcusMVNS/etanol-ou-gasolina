@@ -13,5 +13,33 @@ models:
         description: 'Nome do posto'
         data_tests:
           - not_null
+  - name: dim_data
+    columns:
+      - name: data
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_preco
+    description: 'Realizar e documentar os testes genéricos nas colunas cnpj, preco_id e data_coleta da tabela dim_preco'
+    columns:
+      - name: cnpj
+        data_tests:
+          - unique
+          - not_null
+      - name: preco_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_posto')
+                field: cnpj
+      - name: data_coleta
+        data_tests:
+        - relationships:
+            arguments:
+              to: ref('dim_data')
+              field: data
+
+          
+        
           
       
