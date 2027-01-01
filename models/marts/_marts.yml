@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_posto
+    description: 'Dados do posto'
+    columns:
+      - name: cnpj
+        description: 'Cadastro de pessoa jurídica'
+        data_tests:
+          - not_null
+          - unique
+      - name: revenda
+        description: 'Nome do posto'
+        data_tests:
+          - not_null
+  - name: dim_data
+    columns:
+      - name: data
+        data_tests:
+          - unique
+          - not_null
+  - name: fct_preco
+    description: 'Realizar e documentar os testes genéricos nas colunas cnpj, preco_id e data_coleta da tabela dim_preco, eses dados puxam todos os preços dos respectivos produtos e seus postos por data de stg_precos_anp'
+    columns:
+      - name: preco_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cnpj
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_posto')
+                field: cnpj
+      - name: data_coleta
+        data_tests:
+        - relationships:
+            arguments:
+              to: ref('dim_data')
+              field: data
+      
+
+          
+        
+          
+      

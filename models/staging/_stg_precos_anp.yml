@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_precos_anp
+    description: "Preços de etanol e gasolina em Goiás, limpos e tipados"
+    columns:
+      - name: preco_id
+        description: "Um preço por posto, produto e data"
+        data_tests:
+          - unique
+          - not_null
+      - name: produto
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ETANOL','GASOLINA']
+      - name: preco_venda
+        data_tests:
+          - not_null
+          
+          
